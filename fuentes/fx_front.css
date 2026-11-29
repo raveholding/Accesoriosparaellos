@@ -228,3 +228,12 @@ html.fx-on .nl-tools select{min-height:42px!important;border-radius:999px!import
 #cart-panel .cp-buttons .fx-btot{order:0}#cart-panel .cp-buttons .fx-paybtn{order:1}#cart-panel .cp-buttons .fx-blk{order:2}
 #cart-panel .fx-blk .cp-btn.send.fx-wa2,#cart-panel .fx-blk .cp-btn{border:0!important;outline:0;background:none!important;min-height:34px!important}
 html.fx-on .sheet .nl-gen button:not(.on){border:0!important;box-shadow:none!important}
+/* ===== Carrito simple (2026-11-29): productos, sugerencias, cupón y total; entrega y pago van en «Finalizar compra» ===== */
+#cart-panel .cp-head{position:static!important;top:auto!important}
+#cart-panel.fx-pv .nl-steps,#cart-panel.fx-pv #ship-box,#cart-panel.fx-pv #rep-box,#cart-panel.fx-pv .nl-payc,#cart-panel.fx-pv .cp-note,#cart-panel.fx-pv .cp-total-row:not(#cp-may-row),#cart-panel.fx-pv #nl-free{display:none!important}
+#cart-panel.fx-pv #cp-may-row{border:0!important;padding:8px 12px!important;border-radius:12px;background:var(--fx-bg);font:500 13px var(--txt,Jost,sans-serif)!important;color:var(--fx-ink)!important;margin:10px 0 0!important}
+.fx-csum{margin:12px 0 4px;padding-top:6px;border-top:1px solid var(--fx-line)}
+.fx-csum .fx-sr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font:400 14.5px var(--txt,Jost,sans-serif);color:var(--fx-ink)}
+.fx-csum .fx-sr.d{color:#1E6B3A}.fx-csum .fx-sr.fx-sm{font-size:12.5px;color:var(--fx-mut)}
+/* la tarjeta «Novedades» repetía la portada: quedan cupón y por mayor */
+html.fx-on .ap-hs>*:first-child{display:none!important}html.fx-on .ap-hero .ap-dots{display:none!important}

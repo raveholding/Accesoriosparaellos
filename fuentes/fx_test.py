@@ -65,8 +65,8 @@ with sync_playwright() as p:
         xs=E("[...document.querySelectorAll('#xsell .xs-it')].filter(i=>i.offsetParent!==null).map(i=>i.querySelector('.xs-n').textContent)")
         chk(tag+' sugerencias sin repetir',len(xs)==len(set(xs)),xs)
         chk(tag+' seguimiento sólo con envío local',E("(()=>{const r=document.querySelector('#rep-box');return !r||r.offsetParent===null})()"))
-        E("(()=>{const r=document.querySelector('input[name=sh-m][value=local]');if(r){r.click();}})()");pg.wait_for_timeout(400)
-        chk(tag+' envío local muestra seguimiento',E("(()=>{const r=document.querySelector('#rep-box');return !r||r.offsetParent!==null})()"))
+        chk(tag+' carrito simple (entrega y pago van en el checkout)',E("['#ship-box','.nl-payc','.cp-head'].every((s,i)=>{const e=document.querySelector(s);return i<2?(!e||e.offsetParent===null):getComputedStyle(e).position!=='sticky'})"))
+        chk(tag+' total del carrito = cálculo del checkout',E("(()=>{const t=document.querySelector('.fx-btot b').textContent.replace(/\\D/g,'');const L=[...document.querySelectorAll('#cart-items .cp-item[data-pid]')].map(i=>({pid:i.dataset.pid,qty:+i.querySelector('.cp-qty').textContent}));return +t===Math.round(parent.nlChkPreview({lines:L}).total)})()"))
         chk(tag+' botón finalizar visible',E("document.querySelector('#fx-pay').getBoundingClientRect().height>40"))
         f.evaluate("document.querySelector('#btn-x').click()");pg.wait_for_timeout(300)
         # portada: «Comprar ahora» lleva a la tienda
