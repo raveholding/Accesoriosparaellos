@@ -209,3 +209,22 @@ footer.v3-foot .fx-fb2 .lang-toggle button{border-radius:999px!important;backgro
 footer.v3-foot .fx-fb2 .lang-toggle button[aria-pressed=true],footer.v3-foot .fx-fb2 .lang-toggle button.on,footer.v3-foot .fx-fb2 .lang-toggle button.active{background:rgba(255,255,255,.18)!important;color:#fff!important}
 @media(min-width:720px){footer.v3-foot .fx-note{margin:0 32px!important}}
 footer.v3-foot #lang-es,footer.v3-foot #lang-en{border-radius:999px!important;overflow:hidden}
+/* ===== Más liviano (2026-11-29): botones sin mayúsculas forzadas y barra del carrito compacta ===== */
+html.fx-on .sheet button,html.fx-on #cart-panel button,html.fx-on .nl-pdp button,html.fx-on #search-input,html.fx-on #search-input::placeholder{text-transform:none!important;letter-spacing:.1px!important}
+html.fx-on .nl-gen{border-radius:999px!important;overflow:hidden;border:1px solid var(--fx-line)!important;background:#fff!important;padding:3px!important;gap:3px!important}
+html.fx-on .nl-gen button{min-height:40px!important;border:0!important;border-radius:999px!important;font:500 14px var(--txt,Jost,sans-serif)!important;background:transparent!important;color:var(--fx-ink)!important}
+html.fx-on .nl-gen button.on,html.fx-on .nl-gen button[aria-pressed=true]{background:var(--fx-dark)!important;color:#fff!important}
+html.fx-on .nl-tools button{min-height:42px!important;border-radius:999px!important;font:500 14px var(--txt,Jost,sans-serif)!important;background:#fff!important;color:var(--fx-ink)!important;border:1px solid var(--fx-line)!important}
+html.fx-on .nl-tools select{min-height:42px!important;border-radius:999px!important;font-size:14px!important}
+#cart-panel .cp-buttons{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:8px 14px!important;padding:10px 0 calc(8px + env(safe-area-inset-bottom))!important}
+#cart-panel .fx-btot{display:flex;flex-direction:column;line-height:1.1}
+#cart-panel .fx-btot span{font:500 12px var(--txt,Jost,sans-serif);color:var(--fx-mut)}
+#cart-panel .fx-btot b{font:600 20px var(--txt,Jost,sans-serif);color:var(--fx-ink);white-space:nowrap}
+#cart-panel .cp-buttons .cp-btn.fx-paybtn{min-height:50px!important;font-size:15px!important}
+#cart-panel .fx-blk{grid-column:1/-1;display:flex;justify-content:center;gap:22px}
+#cart-panel .fx-blk .cp-btn{width:auto!important;min-height:34px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--fx-ink)!important;font:500 13.5px var(--txt,Jost,sans-serif)!important;text-decoration:underline;border-radius:0!important}
+#cart-panel .fx-blk #btn-clear{color:var(--fx-mut)!important}
+#cart-panel .cp-buttons .cp-btn.send:not(.fx-wa2){width:auto!important}
+#cart-panel .cp-buttons .fx-btot{order:0}#cart-panel .cp-buttons .fx-paybtn{order:1}#cart-panel .cp-buttons .fx-blk{order:2}
+#cart-panel .fx-blk .cp-btn.send.fx-wa2,#cart-panel .fx-blk .cp-btn{border:0!important;outline:0;background:none!important;min-height:34px!important}
+html.fx-on .sheet .nl-gen button:not(.on){border:0!important;box-shadow:none!important}

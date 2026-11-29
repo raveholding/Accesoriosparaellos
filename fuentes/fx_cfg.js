@@ -4,4 +4,4 @@ window.FX={kicker:'Nueva temporada · Salta',title:'Accesorios que<br><em>hablan
  cta:'Comprar ahora',cta2:'Los infaltables',best:'Los infaltables',bestSub:'Lo que más se llevan: relojes, gorras y cadenas',
  shop:'Toda la tienda',shopSub:'Buscá por nombre o por el código del video de TikTok (TK-201…)',
  about:'Relojes, gorras y accesorios en Salta Capital. Envíos a todo el país.',
- noAge:true,pays:['Efectivo','Transferencia','Débito','Crédito','Mercado Pago','QR']};
+ noAge:true,hide:['.nl-me'],pays:['Efectivo','Transferencia','Débito','Crédito','Mercado Pago','QR']};

@@ -67,7 +67,7 @@ with sync_playwright() as p:
         chk(tag+' seguimiento sólo con envío local',E("(()=>{const r=document.querySelector('#rep-box');return !r||r.offsetParent===null})()"))
         E("(()=>{const r=document.querySelector('input[name=sh-m][value=local]');if(r){r.click();}})()");pg.wait_for_timeout(400)
         chk(tag+' envío local muestra seguimiento',E("(()=>{const r=document.querySelector('#rep-box');return !r||r.offsetParent!==null})()"))
-        chk(tag+' botón enviar visible',E("document.querySelector('#btn-send').getBoundingClientRect().height>40"))
+        chk(tag+' botón finalizar visible',E("document.querySelector('#fx-pay').getBoundingClientRect().height>40"))
         f.evaluate("document.querySelector('#btn-x').click()");pg.wait_for_timeout(300)
         # portada: «Comprar ahora» lleva a la tienda
         E("window.scrollTo(0,0)");

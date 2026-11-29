@@ -142,6 +142,10 @@ function cartPolish(){var cp=q1('#cart-panel');if(!cp||cbusy)return;cbusy=true;
     var m=q1('input[name=sh-m]:checked',cp);cp.classList.toggle('fx-local',!!m&&m.value==='local');
     var rh=q1('#rep-box .sh-h',cp);if(rh&&rh.textContent.indexOf('Seguimiento')<0)rh.textContent='📍 Seguimiento en vivo (opcional)';
     var s3=q1('.nl-steps span:nth-child(3)',cp);if(s3&&/WhatsApp/.test(s3.textContent)&&window.parent&&window.parent.nlChkCreate)s3.textContent='3 · Pago';
+    /* barra fija del carrito compacta: total + «Finalizar compra»; WhatsApp y vaciar como enlaces */
+    var bs=q1('.cp-buttons',cp),tv=q1('#cp-total-val',cp);if(bs){var mt=q1('.fx-btot',bs);if(!mt){mt=document.createElement('div');mt.className='fx-btot';bs.insertBefore(mt,bs.firstChild);}
+      mt.innerHTML='<span>Total</span><b>'+esc(tv?tv.textContent:'')+'</b>';var lk=q1('.fx-blk',bs);if(!lk){lk=document.createElement('div');lk.className='fx-blk';bs.appendChild(lk);}
+      ['#btn-send','#btn-clear'].forEach(function(id){var x=q1(id,bs);if(x&&x.parentNode!==lk)lk.appendChild(x);});var sd=q1('#btn-send',bs);if(sd&&sd.textContent!=='Pedir por WhatsApp')sd.textContent='Pedir por WhatsApp';}
     var cl=q1('#btn-close',cp);if(cl&&cl.textContent!=='Seguir comprando')cl.textContent='Seguir comprando';
     var cnt=q1('#cp-count',cp);if(cnt)cp.classList.toggle('fx-empty',/^0\b/.test(cnt.textContent.trim())||!qa('#cart-items .cp-item',cp).length);
   }catch(e){}

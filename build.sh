@@ -10,4 +10,5 @@ python3 fuentes/patch_ur.py index.html
 python3 fuentes/patch_ape.py index.html
 # app instalable (V26.69): manifiestos, íconos y sw.js con la marca del comercio, junto al index.html
 VER=$(grep -o '"ver": "[^"]*"' index.html | head -1 | cut -d'"' -f4)
-python3 fuentes/pwa.py . "ape $VER"
+# versión única por armado: así el celular reemplaza la app guardada en cuanto se publica una nueva
+python3 fuentes/pwa.py . "ape $VER · armado $(date -u +%Y%m%d%H%M)"
