@@ -104,13 +104,23 @@ function ensureFoot(){var ft=q1('footer.v3-foot');if(!ft||q1('.fx-fcols',ft))ret
    '<div class="fx-fc"><h4>Tienda</h4>'+L.map(function(x){return '<button type="button" data-fxc="'+esc(x.c)+'">'+esc(x.n)+'</button>';}).join('')+'<button type="button" data-fx="fav">Mis favoritos</button></div>'+
    '<div class="fx-fc"><h4>Ayuda</h4><button type="button" data-fx="how">Cómo comprar</button><button type="button" data-fx="ship">Envíos y retiro</button><button type="button" data-fx="pay">Medios de pago</button><button type="button" data-fx="legal">Términos, cambios y arrepentimiento</button></div>'+
    '<div class="fx-fc"><h4>Contacto</h4>'+(wa?'<a href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'')+soc+(I.map?'<a href="'+esc(I.map)+'" target="_blank" rel="noopener noreferrer">Cómo llegar</a>':'')+'<button type="button" data-fx="club">Club y mi tarjeta</button></div>'+
-   '<div class="fx-fpay"><span>Medios de pago</span>'+F.pays.map(function(p){return '<i>'+esc(p)+'</i>';}).join('')+'</div>';
-  ft.insertBefore(d,ft.firstChild);
+   '';
+  ft.insertBefore(d,ft.firstChild);fbot(ft,b);
   d.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;var c=x.getAttribute('data-fxc'),k=x.getAttribute('data-fx');
     if(c){goCat(c);scrollTo(q1('.fx-shop'));return;}
     if(k==='fav'){var f=q1('.ap-nav [data-k="fav"]');f&&f.click();}else if(k==='club')scrollTo(q1('#club-mini')||q1('.club-block'));
     else if(k==='legal'){var l=qa('.v3-links a, .v3-links button',ft)[0];if(l)l.click();}
     else help(k);});}
+/* cierre del pie: © + legales a la izquierda, idioma y acceso del equipo a la derecha, firma del desarrollador aparte (se mueven los mismos botones: no se pierde ninguna función) */
+function fbot(ft,b){if(q1('.fx-fbot',ft))return;var bar=document.createElement('div');bar.className='fx-fbot';
+  var l=document.createElement('div');l.className='fx-fb1';l.innerHTML='<span>© '+new Date().getFullYear()+' '+esc(b)+'</span>';var lk=q1('.v3-links',ft);if(lk)l.appendChild(lk);
+  var r=document.createElement('div');r.className='fx-fb2';var lt=q1('.lang-toggle',ft),tm=q1('#team-access-btn',ft);if(lt)r.appendChild(lt);if(tm){tm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Acceso del equipo';r.appendChild(tm);}
+  bar.appendChild(l);bar.appendChild(r);
+  var note=qa('p.v3-small',ft).filter(function(p){return !p.hidden&&/impuestos/.test(p.textContent);})[0];if(note){note.classList.add('fx-note');note.textContent=note.textContent.replace(/^\W+/,'');}
+  var dev=document.createElement('div');dev.className='fx-dev';var db=q1('.v3-dev',ft),vb=q1('.v3-vb',ft);
+  if(db){db.innerHTML='<span class="fx-dm" aria-hidden="true">VB</span><span>Sitio y sistema por <b>Vincular Business</b></span>';db.setAttribute('aria-label','Desarrollado por Vincular Business · ver más');dev.appendChild(db);}
+  if(vb){var as=qa('a',vb);vb.innerHTML='';as.forEach(function(a){vb.appendChild(a);});dev.appendChild(vb);}
+  var fc=q1('.fx-fcols',ft);ft.insertBefore(bar,fc?fc.nextSibling:ft.firstChild);if(note)ft.insertBefore(note,bar);ft.appendChild(dev);}
 function help(k){var I=info(),may=nl().may||[];var T={how:['Cómo comprar','<ol class="fx-steps"><li><b>Elegí</b> el producto, el color y la cantidad, y tocá «Agregar al carrito».</li><li><b>Revisá el carrito</b>: sumá tu cupón, elegí envío o retiro y la forma de pago.</li><li><b>Enviá el pedido por WhatsApp</b>: te confirmamos stock, costo de envío y el total antes de cobrar.</li></ol>'+(may.length?'<p>¿Comprás para revender? Desde '+money(may[0].min)+' tenés precio por mayor (−'+may[0].pct+' %).</p>':'')],
     ship:['Envíos y retiro','<p>'+esc(I.ship||'Coordinamos el envío por WhatsApp.')+'</p>'+(I.ship2?'<p>'+esc(I.ship2)+(I.addr?': '+esc(I.addr):'')+(I.hours?' · '+esc(I.hours):'')+'.</p>':'')+'<p>El costo de envío se calcula en el carrito y se confirma por WhatsApp.</p>'],
     pay:['Medios de pago','<p>'+esc(I.pay||'Todos los medios de pago')+':</p><p class="fx-fpay in">'+F.pays.map(function(p){return '<i>'+esc(p)+'</i>';}).join('')+'</p><p>Las promociones y el precio por mayor se aplican solos en el carrito.</p>']}[k];

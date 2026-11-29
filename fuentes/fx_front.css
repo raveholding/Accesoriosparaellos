@@ -175,3 +175,37 @@ footer.v3-foot .v3-dev,footer.v3-foot .v3-dev b,footer.v3-foot .v3-vb a{color:#f
 #cart-panel .cp-item .ap-th{width:64px!important;height:64px!important}
 #cart-panel .cp-buttons{box-shadow:0 -10px 24px rgba(0,0,0,.06),0 48px 0 #fff!important}
 @media(min-width:900px){html body #cart-overlay #cart-panel{height:100vh!important;max-height:100vh!important;border-radius:24px 0 0 24px!important}}
+/* ===== Cierre del pie (2026-11-29): legales, idioma, acceso del equipo y firma del desarrollador ===== */
+footer.v3-foot{padding-bottom:0!important;overflow:hidden}
+footer.v3-foot .v3-soc{display:none!important}
+.fx-fcols{border-bottom:0!important;margin-bottom:0!important}
+footer.v3-foot .fx-note{margin:0 18px!important;padding:14px 0!important;border-top:1px solid rgba(255,255,255,.14);text-align:left!important;font:400 12px/1.5 var(--txt,Jost,sans-serif)!important;color:rgba(255,255,255,.6)!important}
+.fx-fbot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 18px;padding:14px 0 18px;border-top:1px solid rgba(255,255,255,.14);text-align:left}
+.fx-fb1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font:400 12.5px var(--txt,Jost,sans-serif);color:rgba(255,255,255,.7)}
+.fx-fb1 .v3-links{display:flex!important;gap:18px!important;margin:0!important;padding:0!important}
+.fx-fb1 .v3-links button{background:none!important;border:0!important;padding:0!important;margin:0!important;font:400 12.5px var(--txt,Jost,sans-serif)!important;color:rgba(255,255,255,.7)!important;text-decoration:none!important;cursor:pointer;min-height:32px}
+.fx-fb1 .v3-links button:hover{color:#fff!important;text-decoration:underline!important}
+.fx-fb2{display:flex;align-items:center;gap:14px}
+.fx-fb2 .lang-toggle{margin:0!important;display:flex!important;gap:2px!important;padding:3px!important;border:1px solid rgba(255,255,255,.2);border-radius:999px}
+.fx-fb2 .lang-toggle button{min-width:36px;min-height:28px;border-radius:999px!important;border:0!important;background:none!important;font:600 11.5px var(--txt,Jost,sans-serif)!important;color:rgba(255,255,255,.7)!important;letter-spacing:.6px}
+.fx-fb2 .lang-toggle button[aria-pressed=true],.fx-fb2 .lang-toggle button.on,.fx-fb2 .lang-toggle button.active{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.fx-fb2 .team-link{display:inline-flex!important;align-items:center;gap:7px;margin:0!important;min-height:34px;padding:0 14px!important;border:1px solid rgba(255,255,255,.22)!important;border-style:solid!important;border-radius:999px!important;background:transparent!important;font:500 12.5px var(--txt,Jost,sans-serif)!important;color:rgba(255,255,255,.82)!important}
+.fx-fb2 .team-link:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.fx-fb2 .team-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.fx-dev{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.22);text-align:left}
+footer.v3-foot .fx-dev .v3-dev{display:inline-flex!important;align-items:center;gap:10px;margin:0!important;padding:0!important;border:0!important;background:none!important;font:400 12.5px var(--txt,Jost,sans-serif)!important;color:rgba(255,255,255,.75)!important;-webkit-text-fill-color:rgba(255,255,255,.75)!important;cursor:pointer;min-height:32px;text-transform:none!important;letter-spacing:0!important}
+footer.v3-foot .fx-dev .v3-dev b{font-weight:600;color:#fff!important;-webkit-text-fill-color:#fff!important}
+footer.v3-foot .fx-dev .v3-dev:hover b{text-decoration:underline}
+.fx-dm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--fx-acc);color:var(--fx-acc-ink)!important;-webkit-text-fill-color:var(--fx-acc-ink)!important;font:700 10.5px var(--txt,Jost,sans-serif);letter-spacing:.3px}
+footer.v3-foot .fx-dev .v3-vb{display:flex!important;gap:16px;margin:0!important;padding:0!important}
+footer.v3-foot .fx-dev .v3-vb a{font:400 12px var(--txt,Jost,sans-serif)!important;color:rgba(255,255,255,.6)!important;-webkit-text-fill-color:rgba(255,255,255,.6)!important;text-decoration:none!important}
+footer.v3-foot .fx-dev .v3-vb a:hover{color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:underline!important}
+@media(min-width:720px){footer.v3-foot .fx-note,.fx-fbot{margin:0 32px}.fx-dev{padding:12px 32px}}
+@media(min-width:900px){footer.v3-foot{margin-bottom:40px!important}}
+@media(max-width:560px){.fx-fbot,.fx-dev{flex-direction:column;align-items:flex-start}}
+footer.v3-foot{padding-left:0!important;padding-right:0!important}
+footer.v3-foot .fx-fb2 .lang-toggle{border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;background:transparent!important}
+footer.v3-foot .fx-fb2 .lang-toggle button{border-radius:999px!important;background:transparent!important;box-shadow:none!important}
+footer.v3-foot .fx-fb2 .lang-toggle button[aria-pressed=true],footer.v3-foot .fx-fb2 .lang-toggle button.on,footer.v3-foot .fx-fb2 .lang-toggle button.active{background:rgba(255,255,255,.18)!important;color:#fff!important}
+@media(min-width:720px){footer.v3-foot .fx-note{margin:0 32px!important}}
+footer.v3-foot #lang-es,footer.v3-foot #lang-en{border-radius:999px!important;overflow:hidden}
