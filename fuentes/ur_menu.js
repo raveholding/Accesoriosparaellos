@@ -381,7 +381,7 @@ A.urVidDel=()=>{delete UR().video[URUI.ph.fam];save();urPhPaint();};
   omni:'Pedidos y reparto',ur_envios:'Pedidos y reparto',ur_correo:'Pedidos y reparto',ur_andreani:'Pedidos y reparto',pedidos:'Pedidos y reparto',
   inventario:'Productos y stock',moda:'Productos y stock',ur_fotos:'Productos y stock',proveedores:'Productos y stock',mermas:'Productos y stock',
   crm:'Clientes',ur_chat:'Clientes',cli360:'Clientes',ur_ruleta:'Clientes',ur_mkt:'Clientes',push:'Clientes',
-  menuadmin:'Menú y web',diseno:'Menú y web',legal:'Menú y web',ur_tiktok:'Menú y web',ur_igfb:'Menú y web',ur_wa:'Menú y web',ur_gshop:'Menú y web',ur_gpt:'Menú y web',ur_pin:'Menú y web',ur_mktp:'Menú y web',
+  menuadmin:'Menú y web',diseno:'Menú y web',ur_chk:'Menú y web',legal:'Menú y web',ur_tiktok:'Menú y web',ur_igfb:'Menú y web',ur_wa:'Menú y web',ur_gshop:'Menú y web',ur_gpt:'Menú y web',ur_pin:'Menú y web',ur_mktp:'Menú y web',
   ur_apps:'Sistema'});
  if(typeof UX_GROUPS==='object'){
   if(UX_GROUPS.club&&!UX_GROUPS.club.items.some(x=>x[0]==='cli360'))UX_GROUPS.club.items.push(['cli360','Cliente 360 y promos']);
@@ -392,11 +392,11 @@ A.urVidDel=()=>{delete UR().video[URUI.ph.fam];save();urPhPaint();};
    moda:{t:()=>'Variantes, fotos y video',icon:'box',items:[['moda','Variantes y ubicaciones'],['ur_fotos','Fotos y video']]},
    crm:{t:()=>'Atención al cliente',icon:'users',items:[['crm','Bandeja y canales'],['ur_chat','Mensajes de redes']]},
    ur_mkt:{t:()=>'Marketing y campañas',icon:'dice',items:[['ur_mkt','Campañas y audiencias'],['ur_ruleta','Ruleta y juegos'],['push','Notificaciones push']]},
-   menuadmin:{t:()=>'Tienda online',icon:'list',items:[['menuadmin','Productos y secciones'],['diseno','Diseño de la tienda']]},
+   menuadmin:{t:()=>'Tienda online',icon:'list',items:[['menuadmin','Productos y secciones'],['diseno','Diseño de la tienda'],['ur_chk','Checkout y cobros']]},
    ur_tiktok:{t:()=>'Redes y canales de venta',icon:'list',items:[['ur_tiktok','TikTok'],['ur_igfb','Instagram y Facebook'],['ur_wa','WhatsApp'],['ur_gshop','Google Shopping'],['ur_gpt','ChatGPT Ads'],['ur_pin','Pinterest'],['ur_mktp','Marketplaces']]},
    integ:{t:()=>'Integraciones y apps',icon:'list',items:[['integ','Integraciones'],['ur_apps','Aplicaciones']]}});}
  if(typeof QS_EMO==='object')Object.assign(QS_EMO,{bimoda:'📈',ur_stats:'📈',ur_ventas:'🧾',ur_pagos:'💳',omni:'📮',ur_envios:'📮',ur_andreani:'📮',ur_correo:'📮',
-  moda:'🎨',ur_fotos:'📸',cli360:'👥',ur_chat:'💬',ur_mkt:'📣',ur_ruleta:'🎡',diseno:'🎨',ur_tiktok:'📱',ur_igfb:'📱',ur_wa:'📱',ur_gshop:'📱',ur_gpt:'📱',ur_pin:'📱',ur_mktp:'📱',ur_apps:'🧩'});
+  moda:'🎨',ur_fotos:'📸',cli360:'👥',ur_chat:'💬',ur_mkt:'📣',ur_ruleta:'🎡',diseno:'🎨',ur_tiktok:'📱',ur_igfb:'📱',ur_wa:'📱',ur_gshop:'📱',ur_gpt:'📱',ur_pin:'📱',ur_mktp:'📱',ur_apps:'🧩',ur_chk:'💳'});
  /* botones grandes del Resumen (V27.41): suma lo propio de la tienda online */
  if(typeof qaItems==='function'&&!window.__urQa){window.__urQa=1;const _qi=qaItems;qaItems=function(){const L=_qi();try{if(qaVis('omni'))L.splice(Math.min(L.length,3),0,['omni','📮','Pedidos online','Preparar y enviar']);if(qaVis('menuadmin'))L.push(['menuadmin','🌐','Tienda online','Productos, fotos y diseño']);}catch(e){}return L;};}
  Object.assign(UX_TITLE,{inventario:'Stock e inventario',presup:'Presupuestos',mermas:'Mermas y devoluciones',legal:'Legal y cumplimiento'});

@@ -141,6 +141,7 @@ function cartPolish(){var cp=q1('#cart-panel');if(!cp||cbusy)return;cbusy=true;
     var xs=q1('#xsell',cp);if(xs)xs.hidden=!qa('#xsell .xs-it',cp).some(function(x){return !x.hidden;});
     var m=q1('input[name=sh-m]:checked',cp);cp.classList.toggle('fx-local',!!m&&m.value==='local');
     var rh=q1('#rep-box .sh-h',cp);if(rh&&rh.textContent.indexOf('Seguimiento')<0)rh.textContent='📍 Seguimiento en vivo (opcional)';
+    var s3=q1('.nl-steps span:nth-child(3)',cp);if(s3&&/WhatsApp/.test(s3.textContent)&&window.parent&&window.parent.nlChkCreate)s3.textContent='3 · Pago';
     var cl=q1('#btn-close',cp);if(cl&&cl.textContent!=='Seguir comprando')cl.textContent='Seguir comprando';
     var cnt=q1('#cp-count',cp);if(cnt)cp.classList.toggle('fx-empty',/^0\b/.test(cnt.textContent.trim())||!qa('#cart-items .cp-item',cp).length);
   }catch(e){}

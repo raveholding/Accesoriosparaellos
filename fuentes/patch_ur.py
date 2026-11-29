@@ -5,7 +5,7 @@ import re,sys,os
 here=os.path.dirname(os.path.abspath(__file__))
 path=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'..','index.html')
 s=open(path,encoding='utf-8').read()
-js=open(os.path.join(here,'ur_menu.js'),encoding='utf-8').read()
+js=open(os.path.join(here,'ur_menu.js'),encoding='utf-8').read()+'\n'+open(os.path.join(here,'ur_checkout.js'),encoding='utf-8').read()
 css=open(os.path.join(here,'ur_menu.css'),encoding='utf-8').read()
 B,E='/*UR-BEGIN*/','/*UR-END*/'
 block=B+'\n'+js+'\n'+E+'\n'
@@ -57,7 +57,8 @@ store_css=open(os.path.join(here,'nl_store.css'),encoding='utf-8').read()
 store_js=open(os.path.join(here,'nl_store.js'),encoding='utf-8').read()
 # frente editorial (2026-11-29): fx_front.css/js + textos del comercio (FX_CFG, por defecto fx_cfg.js)
 fx_css=open(os.path.join(here,'fx_front.css'),encoding='utf-8').read()
-fx_js=open(os.environ.get('FX_CFG') or os.path.join(here,'fx_cfg.js'),encoding='utf-8').read()+'\n'+open(os.path.join(here,'fx_front.js'),encoding='utf-8').read()
+fx_js=open(os.environ.get('FX_CFG') or os.path.join(here,'fx_cfg.js'),encoding='utf-8').read()+'\n'+open(os.path.join(here,'fx_front.js'),encoding='utf-8').read()+'\n'+open(os.path.join(here,'fx_checkout.js'),encoding='utf-8').read()
+fx_css+='\n'+open(os.path.join(here,'fx_checkout.css'),encoding='utf-8').read()
 s=s[:st]+seg[:k]+jsq(store_css)+'<\\/style><script>'+jsq(store_js)+'<\\/script><style id=\\"fx-css\\">'+jsq(fx_css)+'<\\/style><script>'+jsq(fx_js)+'<\\/script>'+s[e:]
 # ---- CSP: permitir video propio (data:/blob:) ----
 if 'media-src' not in s:
