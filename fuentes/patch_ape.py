@@ -81,7 +81,9 @@ for k in range(0,len(parts),2):
 s=''.join(parts)
 _css=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ap_panel.css'),encoding='utf-8').read()
 if 'id="ap-theme"' not in s: s=s.replace('</head>','<style id="ap-theme">'+_css+'</style></head>',1)
-s=s.replace(' El tabaco queda afuera.','')  # V26.54: el texto de niveles no menciona tabaco en este rubro
+s=s.replace(' El tabaco queda afuera.','')
+# sin alcohol ni tabaco: venta no restringida por edad (no muestra «Excluye tabaco» ni avisos de alcohol) · 2026-11-29
+rep('S.cfg.nlSeeded=1;','S.cfg.nlSeeded=1;S.cfg.restricted=false;')  # V26.54: el texto de niveles no menciona tabaco en este rubro
 rep("phone:'',wa:'',ig:'',fb:'',caja:1,regId:'r1'","phone:'(387) 474-7135',wa:'5493874747135',ig:'accesorios_para_ellos',fb:'',caja:1,regId:'r1'",2)  # WhatsApp e Instagram reales del comercio
 # ---- 5) sin ropa: promos, datos de ejemplo, clientes y datos reales del local (2026-11-10) ----
 rep("{id:'pr-look',name:'Look completo (parte de arriba + abajo + accesorio) −10 %',type:'look',pct:10,on:true,note:'Si el ticket tiene una prenda de arriba, una de abajo y un accesorio, 10 % de descuento (ejemplo).'}",

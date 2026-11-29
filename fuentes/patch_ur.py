@@ -55,7 +55,10 @@ e=s.index(endp);st=s.rfind('<style>@font-face',0,e)
 seg=s[st:e];k=seg.index('/* ===== Tienda urbana B/N: grilla')
 store_css=open(os.path.join(here,'nl_store.css'),encoding='utf-8').read()
 store_js=open(os.path.join(here,'nl_store.js'),encoding='utf-8').read()
-s=s[:st]+seg[:k]+jsq(store_css)+'<\\/style><script>'+jsq(store_js)+'<\\/script>'+s[e:]
+# frente editorial (2026-11-29): fx_front.css/js + textos del comercio (FX_CFG, por defecto fx_cfg.js)
+fx_css=open(os.path.join(here,'fx_front.css'),encoding='utf-8').read()
+fx_js=open(os.environ.get('FX_CFG') or os.path.join(here,'fx_cfg.js'),encoding='utf-8').read()+'\n'+open(os.path.join(here,'fx_front.js'),encoding='utf-8').read()
+s=s[:st]+seg[:k]+jsq(store_css)+'<\\/style><script>'+jsq(store_js)+'<\\/script><style id=\\"fx-css\\">'+jsq(fx_css)+'<\\/style><script>'+jsq(fx_js)+'<\\/script>'+s[e:]
 # ---- CSP: permitir video propio (data:/blob:) ----
 if 'media-src' not in s:
     m=re.search(r"img-src [^;]*;",s);assert m

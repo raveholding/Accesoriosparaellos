@@ -371,20 +371,35 @@ A.urVidAdd=el=>{const f=el.files[0];if(!f)return;if(f.size>UR_VIDMAX){el.value='
  const fr=new FileReader();fr.onload=()=>{UR().video[URUI.ph.fam]=fr.result;audit('VIDEO_PRENDA',URUI.ph.fam);save();el.value='';toast('Video cargado');urPhPaint();};fr.onerror=()=>toast('No se pudo leer el video',1);fr.readAsDataURL(f);};
 A.urVidDel=()=>{delete UR().video[URUI.ph.fam];save();urPhPaint();};
 
-/* ===== 2026-11-10 · Barra lateral del SISTEMA BASE (V26.62: «Vender POS» arriba + secciones plegables) con los módulos de Accesorios para Ellos =====
-   Secciones: Resumen · Operación comercial · Logística e inventario · Clientes y Club · Equipo · Menú y web · Sistema. */
+/* ===== 2026-11-29 · Barra lateral del Sistema VB V27.42 (9 secciones, sin entradas repetidas, íconos de color) con los módulos de Accesorios para Ellos =====
+   Resumen · Ventas y caja · Pedidos y reparto · Productos y stock · Clientes y Club · Finanzas · Equipo · Menú y web · Sistema.
+   Las pantallas hermanas quedan en UNA entrada con pestañas arriba (como «Gestión de caja»). No cambia permisos ni funciones. */
 (function(){try{
  Object.assign(UX_SEC_OF,{
-  inicio:'Resumen',bimoda:'Resumen',ur_stats:'Resumen',
-  vender:'Operación comercial',ur_ventas:'Operación comercial',omni:'Operación comercial',ur_pagos:'Operación comercial',pedidos:'Operación comercial',
-  inventario:'Logística e inventario',moda:'Logística e inventario',ur_fotos:'Logística e inventario',proveedores:'Logística e inventario',presup:'Logística e inventario',mermas:'Logística e inventario',ur_envios:'Logística e inventario',ur_correo:'Logística e inventario',ur_andreani:'Logística e inventario',
-  crm:'Clientes',ur_chat:'Clientes',cli360:'Clientes',ur_ruleta:'Clientes',ur_mkt:'Clientes',
-  personal:'Equipo',rrhh:'Equipo',tareas:'Equipo',portal:'Equipo',
+  inicio:'Resumen',launch:'Resumen',bimoda:'Resumen',ur_stats:'Resumen',
+  ur_ventas:'Ventas y caja',ur_pagos:'Ventas y caja',presup:'Ventas y caja',
+  omni:'Pedidos y reparto',ur_envios:'Pedidos y reparto',ur_correo:'Pedidos y reparto',ur_andreani:'Pedidos y reparto',pedidos:'Pedidos y reparto',
+  inventario:'Productos y stock',moda:'Productos y stock',ur_fotos:'Productos y stock',proveedores:'Productos y stock',mermas:'Productos y stock',
+  crm:'Clientes',ur_chat:'Clientes',cli360:'Clientes',ur_ruleta:'Clientes',ur_mkt:'Clientes',push:'Clientes',
   menuadmin:'Menú y web',diseno:'Menú y web',legal:'Menú y web',ur_tiktok:'Menú y web',ur_igfb:'Menú y web',ur_wa:'Menú y web',ur_gshop:'Menú y web',ur_gpt:'Menú y web',ur_pin:'Menú y web',ur_mktp:'Menú y web',
-  config:'Sistema',roles:'Sistema',dispositivos:'Sistema',integ:'Sistema',impex:'Sistema',auditoria:'Sistema',nube:'Sistema',ur_apps:'Sistema'});
- Object.assign(UX_TITLE,{bimoda:'Tablero del negocio',ur_stats:'Ventas por canal',ur_ventas:'Todas las ventas',omni:'Pedidos online y envíos',ur_pagos:'Cobros y medios de pago',
-  moda:'Variantes y ubicaciones',ur_fotos:'Fotos y video',ur_envios:'Envíos y tarifas',cli360:'Cliente 360 y promos',ur_chat:'Mensajes',ur_mkt:'Campañas y audiencias',ur_ruleta:'Ruleta y gamificación',
-  menuadmin:'Tienda online',diseno:'Diseño de la tienda',ur_tiktok:'TikTok',ur_igfb:'Instagram y Facebook',ur_wa:'WhatsApp',ur_gshop:'Google Shopping',ur_gpt:'ChatGPT Ads',ur_pin:'Pinterest',ur_mktp:'Marketplaces',ur_apps:'Aplicaciones'});
+  ur_apps:'Sistema'});
+ if(typeof UX_GROUPS==='object'){
+  if(UX_GROUPS.club&&!UX_GROUPS.club.items.some(x=>x[0]==='cli360'))UX_GROUPS.club.items.push(['cli360','Cliente 360 y promos']);
+  Object.assign(UX_GROUPS,{
+   bimoda:{t:()=>'Tablero del negocio',icon:'chart',items:[['bimoda','Tablero'],['ur_stats','Ventas por canal']]},
+   ur_ventas:{t:()=>'Ventas y cobros',icon:'list',items:[['ur_ventas','Todas las ventas'],['ur_pagos','Cobros y medios de pago']]},
+   omni:{t:()=>'Pedidos online y envíos',icon:'parcel',items:[['omni','Pedidos online'],['ur_envios','Envíos y tarifas'],['ur_andreani','Andreani'],['ur_correo','Correo Argentino']]},
+   moda:{t:()=>'Variantes, fotos y video',icon:'box',items:[['moda','Variantes y ubicaciones'],['ur_fotos','Fotos y video']]},
+   crm:{t:()=>'Atención al cliente',icon:'users',items:[['crm','Bandeja y canales'],['ur_chat','Mensajes de redes']]},
+   ur_mkt:{t:()=>'Marketing y campañas',icon:'dice',items:[['ur_mkt','Campañas y audiencias'],['ur_ruleta','Ruleta y juegos'],['push','Notificaciones push']]},
+   menuadmin:{t:()=>'Tienda online',icon:'list',items:[['menuadmin','Productos y secciones'],['diseno','Diseño de la tienda']]},
+   ur_tiktok:{t:()=>'Redes y canales de venta',icon:'list',items:[['ur_tiktok','TikTok'],['ur_igfb','Instagram y Facebook'],['ur_wa','WhatsApp'],['ur_gshop','Google Shopping'],['ur_gpt','ChatGPT Ads'],['ur_pin','Pinterest'],['ur_mktp','Marketplaces']]},
+   integ:{t:()=>'Integraciones y apps',icon:'list',items:[['integ','Integraciones'],['ur_apps','Aplicaciones']]}});}
+ if(typeof QS_EMO==='object')Object.assign(QS_EMO,{bimoda:'📈',ur_stats:'📈',ur_ventas:'🧾',ur_pagos:'💳',omni:'📮',ur_envios:'📮',ur_andreani:'📮',ur_correo:'📮',
+  moda:'🎨',ur_fotos:'📸',cli360:'👥',ur_chat:'💬',ur_mkt:'📣',ur_ruleta:'🎡',diseno:'🎨',ur_tiktok:'📱',ur_igfb:'📱',ur_wa:'📱',ur_gshop:'📱',ur_gpt:'📱',ur_pin:'📱',ur_mktp:'📱',ur_apps:'🧩'});
+ /* botones grandes del Resumen (V27.41): suma lo propio de la tienda online */
+ if(typeof qaItems==='function'&&!window.__urQa){window.__urQa=1;const _qi=qaItems;qaItems=function(){const L=_qi();try{if(qaVis('omni'))L.splice(Math.min(L.length,3),0,['omni','📮','Pedidos online','Preparar y enviar']);if(qaVis('menuadmin'))L.push(['menuadmin','🌐','Tienda online','Productos, fotos y diseño']);}catch(e){}return L;};}
+ Object.assign(UX_TITLE,{inventario:'Stock e inventario',presup:'Presupuestos',mermas:'Mermas y devoluciones',legal:'Legal y cumplimiento'});
  /* sin ropa: probador de looks y talleres de confección no se usan en este comercio */
  ['probador','taller','pedidos'].forEach(k=>{if(SCREENS[k])SCREENS[k].show=()=>false;});   /* pedidos = PedidosYa: este comercio reparte por cadetería y Correo Argentino */
 }catch(e){console.warn('menú base',e);}})();
