@@ -58,6 +58,17 @@ with sync_playwright() as p:
         chk(tag+' agrega desde la ficha',add)
         cnt=E("parseInt((document.querySelector('#cb-count')||{}).textContent,10)||0")
         chk(tag+' carrito con 1',cnt>=1,cnt)
+        # carrito con el diseño nuevo
+        f.evaluate("document.querySelector('#ap-c').click()");pg.wait_for_timeout(700)
+        chk(tag+' carrito sin miniatura rota',E("[...document.querySelectorAll('#cart-items .cp-item')].every(i=>{const im=i.querySelector('img.cp-th');return !im||im.offsetParent===null||!i.querySelector('.ap-th')})"))
+        chk(tag+' carrito sin barra de combos',E("(()=>{const b=document.querySelector('#free-bar');return !b||b.offsetParent===null})()"))
+        xs=E("[...document.querySelectorAll('#xsell .xs-it')].filter(i=>i.offsetParent!==null).map(i=>i.querySelector('.xs-n').textContent)")
+        chk(tag+' sugerencias sin repetir',len(xs)==len(set(xs)),xs)
+        chk(tag+' seguimiento sólo con envío local',E("(()=>{const r=document.querySelector('#rep-box');return !r||r.offsetParent===null})()"))
+        E("(()=>{const r=document.querySelector('input[name=sh-m][value=local]');if(r){r.click();}})()");pg.wait_for_timeout(400)
+        chk(tag+' envío local muestra seguimiento',E("(()=>{const r=document.querySelector('#rep-box');return !r||r.offsetParent!==null})()"))
+        chk(tag+' botón enviar visible',E("document.querySelector('#btn-send').getBoundingClientRect().height>40"))
+        f.evaluate("document.querySelector('#btn-x').click()");pg.wait_for_timeout(300)
         # portada: «Comprar ahora» lleva a la tienda
         E("window.scrollTo(0,0)");
         chk(tag+' sin errores JS',not errs,errs[:3])

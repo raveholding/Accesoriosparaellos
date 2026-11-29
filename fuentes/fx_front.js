@@ -118,6 +118,26 @@ function help(k){var I=info(),may=nl().may||[];var T={how:['Cómo comprar','<ol 
   var close=function(){o.remove();document.removeEventListener('keydown',kd);};var kd=function(e){if(e.key==='Escape')close();};
   o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.fx-x'))close();});document.addEventListener('keydown',kd);document.body.appendChild(o);setTimeout(function(){var x=q1('.fx-x',o);x&&x.focus();},30);}
 
+/* ---- 7b) carrito: mismo diseño que el frente, sin miniaturas rotas ni repetidas ----
+   · sugerencias «¿Le sumás algo más?»: una por producto (no una por color), sin lo que ya está en el carrito, con su ilustración
+   · «Envío a domicilio con seguimiento en vivo» aparece sólo si se elige «Envío local» (era un segundo bloque de envío) */
+function tileArt(name){var t=qa('#catalogo-menu .nl-tile, .ap-best .nl-tile').filter(function(x){return x.textContent.indexOf(name)>=0&&q1('svg',x);})[0];return t?q1('svg',t).outerHTML:'';}
+var cbusy=false;
+function cartPolish(){var cp=q1('#cart-panel');if(!cp||cbusy)return;cbusy=true;
+  try{var inCart={};qa('#cart-items .cp-name',cp).forEach(function(n){inCart[n.textContent.replace(/\s*\(.*$/,'').trim()]=1;});
+    var seen={};qa('#xsell .xs-it',cp).forEach(function(it){var n=((q1('.xs-n',it)||{}).textContent||'').trim();
+      if(!n||seen[n]||inCart[n]){it.hidden=true;return;}seen[n]=1;it.hidden=false;
+      var im=q1('img',it);if(im&&!q1('.fx-xa',it)){var a=tileArt(n);if(a){var d=document.createElement('span');d.className='fx-xa';d.innerHTML=a;it.insertBefore(d,im);}}});
+    var xs=q1('#xsell',cp);if(xs)xs.hidden=!qa('#xsell .xs-it',cp).some(function(x){return !x.hidden;});
+    var m=q1('input[name=sh-m]:checked',cp);cp.classList.toggle('fx-local',!!m&&m.value==='local');
+    var rh=q1('#rep-box .sh-h',cp);if(rh&&rh.textContent.indexOf('Seguimiento')<0)rh.textContent='📍 Seguimiento en vivo (opcional)';
+    var cl=q1('#btn-close',cp);if(cl&&cl.textContent!=='Seguir comprando')cl.textContent='Seguir comprando';
+    var cnt=q1('#cp-count',cp);if(cnt)cp.classList.toggle('fx-empty',/^0\b/.test(cnt.textContent.trim())||!qa('#cart-items .cp-item',cp).length);
+  }catch(e){}
+  cbusy=false;}
+var ctm=0;function csoon(){clearTimeout(ctm);ctm=setTimeout(cartPolish,30);}
+function cartWatch(){var cp=q1('#cart-panel');if(!cp||cp.__fx)return;cp.__fx=1;new MutationObserver(csoon).observe(cp,{childList:true,subtree:true});cp.addEventListener('change',csoon);cartPolish();}
+
 /* ---- 8) orden de la página (idempotente: se vuelve a aplicar si la tienda se redibuja) ---- */
 var busy=false;
 function after(prev,el){if(prev&&el&&prev.nextElementSibling!==el)prev.parentNode.insertBefore(el,prev.nextSibling);}
@@ -127,7 +147,7 @@ function arrange(){if(busy)return;var sh=q1('.sheet'),head=q1('.ap-head'),tb=q1(
     for(var i=1;i<seq.length;i++)after(seq[i-1],seq[i]);
     var cm=q1('#catalogo-menu'),se=q1('#search-empty'),last=seq[seq.length-1];if(se)after(last,se);if(cm)after(se||last,cm);
     var hero=q1('.fx-hero');if(hero&&!q1('.fx-a svg',hero))paintArt(hero);
-    ensureFoot();noAge();document.documentElement.classList.add('fx-on');}catch(e){try{console.warn('frente',e);}catch(x){}}
+    ensureFoot();noAge();cartWatch();document.documentElement.classList.add('fx-on');}catch(e){try{console.warn('frente',e);}catch(x){}}
   busy=false;}
 var tmr=0;function soon(){clearTimeout(tmr);tmr=setTimeout(arrange,40);}
 /* sin venta restringida por edad: no se muestran los avisos de alcohol del menú base */
