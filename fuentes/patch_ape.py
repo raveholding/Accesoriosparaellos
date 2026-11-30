@@ -162,6 +162,11 @@ _gj=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ap_google.js')
 if 'id="ap-google"' not in s:
     _i=s.rfind('</body>');assert _i>0
     s=s[:_i]+'<script id="ap-google">'+_gj+'</script>'+s[_i:]
+# Finanzas y Contabilidad no se muestran en las demos (sólo si el cliente las pide)
+_sf=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sin_finanzas.js'),encoding='utf-8').read()
+if 'id="vb-sin-fin"' not in s:
+    _i=s.rfind('</body>');assert _i>0
+    s=s[:_i]+'<script id="vb-sin-fin">'+_sf+'</script>'+s[_i:]
 s=s.replace('const inj=`<script>try{sessionStorage','const inj=`<style>html:not(.ap-on) body{opacity:0}</style><script>try{sessionStorage',1)
 s=s.replace('display:block;background:#0a0a0a"></ifr','display:block;background:#F6F4EF"></ifr')
 open(path,'w',encoding='utf-8').write(s)
